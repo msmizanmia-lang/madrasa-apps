@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>মাদ্রাসা ডিজিটাল পোর্টাল অ্যাপ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --accent: #d97706;
+      --accent-soft: #fef3c7;
+      --bg: #f0fdfa;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --border: #e2e8f0;
+      --shadow: 0 8px 24px rgba(15, 118, 110, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Hind Siliguri', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(160deg, #ccfbf1 0%, #f8fafc 45%, #fef3c7 100%);
+      min-height: 100vh;
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      padding-bottom: 84px;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.08);
+      position: relative;
+    }
+
+    /* Header */
+    .top-header {
+      background: linear-gradient(135deg, #065f46 0%, #0f766e 55%, #b45309 130%);
+      color: #fff;
+      padding: 20px 18px 24px;
+      border-bottom-left-radius: 26px;
+      border-bottom-right-radius: 26px;
+      box-shadow: 0 10px 25px rgba(6, 95, 70, 0.22);
+    }
+
+    .header-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+
+    .top-header h1 {
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .top-header p {
+      font-size: 13px;
+      opacity: 0.92;
+      margin-top: 4px;
+    }
+
+    /* Main Content */
+    .container {
+      padding: 16px;
+    }
+
+    .section {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+      border-left: 5px solid var(--primary);
+    }
+
+    .stat-card.gold { border-left-color: var(--accent); }
+    .stat-card.green { border-left-color: var(--success); }
+    .stat-card.purple { border-left-color: #7c3aed; }
+
+    .stat-label {
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .stat-value {
+      font-size: 22px;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(226, 232, 240, 0.8);
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Tabs inside People section */
+    .pill-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+    }
+
+    .pill-btn {
+      border: none;
+      background: #e2e8f0;
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.2s;
+    }
+
+    .pill-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Inputs & Buttons */
+    .form-grid {
+      display: grid;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      font-size: 14px;
+      background: #f8fafc;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+      background: #fff;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, var(--primary), #0d9488);
+      color: #fff;
+      border: none;
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .btn.gold {
+      background: linear-gradient(135deg, #d97706, #f59e0b);
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 12px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      background: var(--danger-bg);
+      color: var(--danger);
+      font-weight: 600;
+    }
+
+    /* List Items */
+    .list-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 12px;
+      border-radius: 14px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+
+    .item-main {
+      font-weight: 700;
+      font-size: 14.5px;
+    }
+
+    .item-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .gallery-item {
+      background: #fff;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-caption {
+      padding: 8px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* Accounts Summary */
+    .finance-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .fin-box {
+      padding: 10px 6px;
+      border-radius: 14px;
+      font-weight: 700;
+    }
+
+    .fin-income { background: var(--success-bg); color: var(--success); }
+    .fin-expense { background: var(--danger-bg); color: var(--danger); }
+    .fin-balance { background: var(--accent-soft); color: #92400e; }
+
+    .amount-income { color: var(--success); font-weight: 700; }
+    .amount-expense { color: var(--danger); font-weight: 700; }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 8px 4px;
+      box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.06);
+      z-index: 100;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 4px 2px;
+    }
+
+    .nav-btn span.icon {
+      font-size: 18px;
+    }
+
+    .nav-btn.active {
+      color: var(--primary);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-header">
+      <div class="header-badge">বিসমিল্লাহির রাহমানির রাহিম</div>
+      <h1 id="madrasaTitleDisplay">দারুল উলুম আল-ইসলামিয়া মাদ্রাসা</h1>
+      <p id="madrasaAddressDisplay">সোনাডাঙ্গা, খুলনা • প্রতিষ্ঠিত: ১৯৯৮ খ্রি.</p>
+    </header>
+
+    <main class="container">
+      <!-- HOME SECTION -->
+      <section id="tab-home" class="section active">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">বর্তমান ছাত্র</div>
+            <div class="stat-value" id="countCurrentStudents">0</div>
+          </div>
+          <div class="stat-card gold">
+            <div class="stat-label">সাবেক ছাত্র</div>
+            <div class="stat-value" id="countAlumni">0</div>
+          </div>
+          <div class="stat-card green">
+            <div class="stat-label">মোট শিক্ষক</div>
+            <div class="stat-value" id="countTeachers">0</div>
+          </div>
+          <div class="stat-card purple">
+            <div class="stat-label">বর্তমান তহবিল</div>
+            <div class="stat-value" id="homeBalance">৳0</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">📢 সাম্প্রতিক নোটিশ ও তথ্য</div>
+          <p id="noticeText" style="font-size: 14px; line-height: 1.6; color: #334155;">
+            বার্ষিক পরীক্ষার ফলাফল আগামী সপ্তাহে প্রকাশিত হবে। সাবেক ছাত্রদের পুনর্মিলনী রেজিস্ট্রেশন চলছে এবং নতুন শিক্ষাবর্ষে ভর্তি কার্যক্রম শুরু হয়েছে।
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-title">🕌 মাদ্রাসার বিভাগসমূহ</div>
+          <div class="item-sub" style="line-height: 1.7; font-size: 13.5px;">
+            • নূরানি ও মক্তব বিভাগ<br>
+            • হিফজুল কুরআন বিভাগ<br>
+            • কিতাব ও তাকমিল বিভাগ<br>
+            • সাধারণ ও কম্পিউটার শিক্ষা বিভাগ
+          </div>
+        </div>
+      </section>
+
+      <!-- PEOPLE SECTION (Current Students, Alumni, Teachers) -->
+      <section id="tab-people" class="section">
+        <div class="pill-tabs">
+          <button class="pill-btn active" onclick="switchPeopleSubTab('current', this)">বর্তমান ছাত্র</button>
+          <button class="pill-btn" onclick="switchPeopleSubTab('alumni', this)">সাবেক ছাত্র</button>
+          <button class="pill-btn" onclick="switchPeopleSubTab('teachers', this)">শিক্ষকবৃন্দ</button>
+        </div>
+
+        <div class="card">
+          <div class="card-title" id="peopleFormTitle">নতুন বর্তমান ছাত্র যুক্ত করুন</div>
+          <div class="form-grid">
+            <input type="text" id="personName" placeholder="নাম লিখুন" />
+            <input type="text" id="personExtra" placeholder="জামাত / পাসের সন / পদবি" />
+            <button class="btn" onclick="addPerson()">তালিকায় যুক্ত করুন</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span id="peopleListTitle">বর্তমান ছাত্রদের তালিকা</span>
+            <span id="peopleCountBadge" style="font-size:13px; color:var(--accent);">০ জন</span>
+          </div>
+          <input type="text" id="personSearch" placeholder="নাম দিয়ে খুঁজুন..." oninput="renderPeople()" style="margin-bottom: 10px;" />
+          <div id="peopleList"></div>
+        </div>
+      </section>
+
+      <!-- GALLERY SECTION -->
+      <section id="tab-gallery" class="section">
+        <div class="card">
+          <div class="card-title">🖼️ গ্যালারিতে ছবি যুক্ত করুন</div>
+          <div class="form-grid">
+            <input type="text" id="photoTitle" placeholder="ছবির শিরোনাম (যেমন: বার্ষিক মাহফিল)" />
+            <input type="url" id="photoUrl" placeholder="ছবির লিংক (URL) দিন" />
+            <input type="file" id="photoFile" accept="image/*" onchange="handleFileUpload(event)" />
+            <button class="btn gold" onclick="addGalleryPhoto()">গ্যালারিতে আপলোড করুন</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">মাদ্রাসা ফটো গ্যালারি</div>
+          <div class="gallery-grid" id="galleryGrid"></div>
+        </div>
+      </section>
+
+      <!-- ACCOUNTS SECTION -->
+      <section id="tab-accounts" class="section">
+        <div class="card">
+          <div class="card-title">💰 হিসাব বিভাগের সারসংক্ষেপ</div>
+          <div class="finance-row">
+            <div class="fin-box fin-income">
+              <div style="font-size:11px;">মোট আয়</div>
+              <div id="totalIncome">৳0</div>
+            </div>
+            <div class="fin-box fin-expense">
+              <div style="font-size:11px;">মোট ব্যয়</div>
+              <div id="totalExpense">৳0</div>
+            </div>
+            <div class="fin-box fin-balance">
+              <div style="font-size:11px;">অবশিষ্ট</div>
+              <div id="netBalance">৳0</div>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <select id="txnType">
+              <option value="income">আয় (দান / ফি / অনুদান)</option>
+              <option value="expense">ব্যয় (বেতন / খাবার / রক্ষণাবেক্ষণ)</option>
+            </select>
+            <input type="text" id="txnDesc" placeholder="হিসাবের বিবরণ" />
+            <input type="number" id="txnAmount" placeholder="টাকার পরিমাণ (যেমন: 5000)" />
+            <button class="btn" onclick="addTransaction()">হিসাব সংরক্ষণ করুন</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">লেনদেনের তালিকা</div>
+          <div id="txnList"></div>
+        </div>
+      </section>
+
+      <!-- INFO / SETTINGS SECTION -->
+      <section id="tab-info" class="section">
+        <div class="card">
+          <div class="card-title">🏫 মাদ্রাসার তথ্য হালনাগাদ</div>
+          <div class="form-grid">
+            <input type="text" id="editMadrasaName" placeholder="মাদ্রাসার নাম" />
+            <input type="text" id="editMadrasaAddress" placeholder="ঠিকানা ও প্রতিষ্ঠার সাল" />
+            <textarea id="editNotice" rows="3" placeholder="নোটিশ বোর্ডের বার্তা"></textarea>
+            <button class="btn" onclick="saveMadrasaInfo()">তথ্য সেভ করুন</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- BOTTOM NAV -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" onclick="switchMainTab('home', this)">
+        <span class="icon">🏠</span>
+        <span>হোম</span>
+      </button>
+      <button class="nav-btn" onclick="switchMainTab('people', this)">
+        <span class="icon">👥</span>
+        <span>ছাত্র/শিক্ষক</span>
+      </button>
+      <button class="nav-btn" onclick="switchMainTab('gallery', this)">
+        <span class="icon">🖼️</span>
+        <span>গ্যালারি</span>
+      </button>
+      <button class="nav-btn" onclick="switchMainTab('accounts', this)">
+        <span class="icon">📊</span>
+        <span>হিসাব</span>
+      </button>
+      <button class="nav-btn" onclick="switchMainTab('info', this)">
+        <span class="icon">ℹ️</span>
+        <span>তথ্য</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'madrasa_app_data_v1';
+    let uploadedBase64Image = '';
+    let currentPeopleSubTab = 'current';
+
+    const defaultData = {
+      info: {
+        name: 'দারুল উলুম আল-ইসলামিয়া মাদ্রাসা',
+        address: 'সোনাডাঙ্গা, খুলনা • প্রতিষ্ঠিত: ১৯৯৮ খ্রি.',
+        notice: 'বার্ষিক পরীক্ষার ফলাফল আগামী সপ্তাহে প্রকাশিত হবে। সাবেক ছাত্রদের পুনর্মিলনী রেজিস্ট্রেশন চলছে এবং নতুন শিক্ষাবর্ষে ভর্তি কার্যক্রম শুরু হয়েছে।'
+      },
+      people: {
+        current: [
+          { id: 1, name: 'মোঃ আব্দুল্লাহ', extra: 'হিফজ বিভাগ • রোল: ০৪' },
+          { id: 2, name: 'মোঃ জুবায়ের ইসলাম', extra: 'নূরানি ৩য় শ্রেণি • রোল: ১২' }
+        ],
+        alumni: [
+          { id: 101, name: 'হাফেজ মাওলানা তরিকুল ইসলাম', extra: 'দাওরা পাস: ২০১৮' },
+          { id: 102, name: 'মোঃ সাদিকুর রহমান', extra: 'হিফজ সমাপ্তি: ২০২১' }
+        ],
+        teachers: [
+          { id: 201, name: 'মুফতি মাহমুদুল হাসান', extra: 'প্রিন্সিপাল ও শায়খুল হাদিস' },
+          { id: 202, name: 'ক্বারী আব্দুর রহিম', extra: 'প্রধান শিক্ষক, হিফজ বিভাগ' }
+        ]
+      },
+      gallery: [
+        {
+          id: 1,
+          title: 'মাদ্রাসা ভবন প্রাঙ্গণ',
+          url: 'https://images.unsplash.com/photo-1584551246679-0daf3d275d0f?auto=format&fit=crop&w=600&q=80'
+        },
+        {
+          id: 2,
+          title: 'কুরআন তিলাওয়াত ও পাঠচক্র',
+          url: 'https://images.unsplash.com/photo-1609599006353-e629aaabfeae?auto=format&fit=crop&w=600&q=80'
+        }
+      ],
+      transactions: [
+        { id: 1, type: 'income', desc: 'মাসিক ছাত্র বেতন ও ফি', amount: 45000 },
+        { id: 2, type: 'income', desc: 'স্থানীয় দান ও অনুদান', amount: 25000 },
+        { id: 3, type: 'expense', desc: 'শিক্ষক ও কর্মচারী বেতন', amount: 38000 }
+      ]
+    };
+
+    function loadData() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (!saved) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(defaultData));
+        return structuredClone(defaultData);
+      }
+      return JSON.parse(saved);
+    }
+
+    let appData = loadData();
+
+    function saveData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+      refreshAll();
+    }
+
+    function formatBDT(num) {
+      return '৳' + Number(num || 0).toLocaleString('bn-BD');
+    }
+
+    function switchMainTab(tabName, btnEl) {
+      document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+      document.getElementById('tab-' + tabName).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+    }
+
+    function switchPeopleSubTab(subTab, btnEl) {
+      currentPeopleSubTab = subTab;
+      document.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+
+      const titles = {
+        current: ['নতুন বর্তমান ছাত্র যুক্ত করুন', 'বর্তমান ছাত্রদের তালিকা', 'জামাত ও রোল নম্বর'],
+        alumni: ['নতুন সাবেক ছাত্র যুক্ত করুন', 'সাবেক ছাত্রদের তালিকা', 'পাসের সন ও বর্তমান পরিচয়'],
+        teachers: ['নতুন শিক্ষক যুক্ত করুন', 'শিক্ষকবৃন্দের তালিকা', 'পদবি ও বিভাগ']
+      };
+
+      document.getElementById('peopleFormTitle').textContent = titles[subTab][0];
+      document.getElementById('peopleListTitle').textContent = titles[subTab][1];
+      document.getElementById('personExtra').placeholder = titles[subTab][2];
+      renderPeople();
+    }
+
+    function addPerson() {
+      const nameInput = document.getElementById('personName');
+      const extraInput = document.getElementById('personExtra');
+      const name = nameInput.value.trim();
+      const extra = extraInput.value.trim();
+
+      if (!name) {
+        alert('অনুগ্রহ করে নাম লিখুন।');
+        return;
+      }
+
+      appData.people[currentPeopleSubTab].unshift({
+        id: Date.now(),
+        name,
+        extra: extra || 'তথ্য সংযুক্ত'
+      });
+
+      nameInput.value = '';
+      extraInput.value = '';
+      saveData();
+    }
+
+    function deletePerson(id) {
+      appData.people[currentPeopleSubTab] = appData.people[currentPeopleSubTab].filter(p => p.id !== id);
+      saveData();
+    }
+
+    function renderPeople() {
+      const query = (document.getElementById('personSearch').value || '').trim().toLowerCase();
+      const list = appData.people[currentPeopleSubTab].filter(p =>
+        p.name.toLowerCase().includes(query) || p.extra.toLowerCase().includes(query)
+      );
+
+      document.getElementById('peopleCountBadge').textContent = `${list.length} জন`;
+      const container = document.getElementById('peopleList');
+
+      if (list.length === 0) {
+        container.innerHTML = `<p class="item-sub">কোনো তথ্য পাওয়া যায়নি।</p>`;
+        return;
+      }
+
+      container.innerHTML = list.map(p => `
+        <div class="list-item">
+          <div>
+            <div class="item-main">${p.name}</div>
+            <div class="item-sub">${p.extra}</div>
+          </div>
+          <button class="btn-sm" onclick="deletePerson(${p.id})">মুছুন</button>
+        </div>
+      `).join('');
+    }
+
+    function handleFileUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        uploadedBase64Image = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function addGalleryPhoto() {
+      const titleInput = document.getElementById('photoTitle');
+      const urlInput = document.getElementById('photoUrl');
+      const fileInput = document.getElementById('photoFile');
+
+      const title = titleInput.value.trim() || 'মাদ্রাসার স্মৃতি';
+      const finalUrl = uploadedBase64Image || urlInput.value.trim();
+
+      if (!finalUrl) {
+        alert('ছবির লিংক দিন অথবা ডিভাইস থেকে একটি ছবি নির্বাচন করুন।');
+        return;
+      }
+
+      appData.gallery.unshift({
+        id: Date.now(),
+        title,
+        url: finalUrl
+      });
+
+      titleInput.value = '';
+      urlInput.value = '';
+      fileInput.value = '';
+      uploadedBase64Image = '';
+      saveData();
+    }
+
+    function renderGallery() {
+      const grid = document.getElementById('galleryGrid');
+      if (!appData.gallery.length) {
+        grid.innerHTML = `<p class="item-sub">গ্যালারিতে এখনো কোনো ছবি নেই।</p>`;
+        return;
+      }
+      grid.innerHTML = appData.gallery.map(item => `
+        <div class="gallery-item">
+          <img src="${item.url}" alt="${item.title}" onerror="this.src='https://placehold.co/300x200/0f766e/ffffff?text=Madrasa+Photo'" />
+          <div class="gallery-caption">${item.title}</div>
+        </div>
+      `).join('');
+    }
+
+    function addTransaction() {
+      const type = document.getElementById('txnType').value;
+      const descInput = document.getElementById('txnDesc');
+      const amountInput = document.getElementById('txnAmount');
+
+      const desc = descInput.value.trim();
+      const amount = Number(amountInput.value);
+
+      if (!desc || !amount || amount <= 0) {
+        alert('সঠিক বিবরণ ও টাকার পরিমাণ লিখুন।');
+        return;
+      }
+
+      appData.transactions.unshift({
+        id: Date.now(),
+        type,
+        desc,
+        amount
+      });
+
+      descInput.value = '';
+      amountInput.value = '';
+      saveData();
+    }
+
+    function deleteTransaction(id) {
+      appData.transactions = appData.transactions.filter(t => t.id !== id);
+      saveData();
+    }
+
+    function renderAccounts() {
+      let income = 0;
+      let expense = 0;
+
+      appData.transactions.forEach(t => {
+        if (t.type === 'income') income += Number(t.amount);
+        else expense += Number(t.amount);
+      });
+
+      const balance = income - expense;
+
+      document.getElementById('totalIncome').textContent = formatBDT(income);
+      document.getElementById('totalExpense').textContent = formatBDT(expense);
+      document.getElementById('netBalance').textContent = formatBDT(balance);
+      document.getElementById('homeBalance').textContent = formatBDT(balance);
+
+      const listEl = document.getElementById('txnList');
+      if (!appData.transactions.length) {
+        listEl.innerHTML = `<p class="item-sub">কোনো হিসাব এন্ট্রি নেই।</p>`;
+        return;
+      }
+
+      listEl.innerHTML = appData.transactions.map(t => `
+        <div class="list-item">
+          <div>
+            <div class="item-main">${t.desc}</div>
+            <div class="item-sub">${t.type === 'income' ? 'আয়' : 'ব্যয়'}</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span class="${t.type === 'income' ? 'amount-income' : 'amount-expense'}">
+              ${t.type === 'income' ? '+' : '-'} ${formatBDT(t.amount)}
+            </span>
+            <button class="btn-sm" onclick="deleteTransaction(${t.id})">×</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function saveMadrasaInfo() {
+      const name = document.getElementById('editMadrasaName').value.trim();
+      const address = document.getElementById('editMadrasaAddress').value.trim();
+      const notice = document.getElementById('editNotice').value.trim();
+
+      if (name) appData.info.name = name;
+      if (address) appData.info.address = address;
+      if (notice) appData.info.notice = notice;
+
+      saveData();
+      alert('মাদ্রাসার তথ্য সফলভাবে সংরক্ষণ করা হয়েছে।');
+    }
+
+    function refreshAll() {
+      document.getElementById('madrasaTitleDisplay').textContent = appData.info.name;
+      document.getElementById('madrasaAddressDisplay').textContent = appData.info.address;
+      document.getElementById('noticeText').textContent = appData.info.notice;
+
+      document.getElementById('editMadrasaName').value = appData.info.name;
+      document.getElementById('editMadrasaAddress').value = appData.info.address;
+      document.getElementById('editNotice').value = appData.info.notice;
+
+      document.getElementById('countCurrentStudents').textContent = appData.people.current.length;
+      document.getElementById('countAlumni').textContent = appData.people.alumni.length;
+      document.getElementById('countTeachers').textContent = appData.people.teachers.length;
+
+      renderPeople();
+      renderGallery();
+      renderAccounts();
+    }
+
+    refreshAll();
+  </script>
+</body>
+</html>
